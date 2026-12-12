@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Social · ARCHER</title>
+<link rel="manifest" href="manifest.webmanifest">
+<script defer src="wall.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 system-ui}a{color:inherit;text-decoration:none}nav{background:var(--primary);color:var(--muted);position:fixed;inset:0 auto 0 0;width:224px;padding:26px 15px;display:flex;flex-direction:column;gap:8px}nav a{padding:10px;border-radius:8px}nav a:first-child{color:var(--secondary);font-weight:750;font-size:17px;margin-bottom:26px}nav a:hover,nav a.active{background:var(--primary)}main{margin-left:224px;padding:34px 5% 90px}.wrap{max-width:740px;margin:auto}h1{font:normal 52px var(--serif);margin:0;letter-spacing:-.04em}h2{font:normal 23px var(--serif)}p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}small,time{color:var(--muted);font-size:12px;display:block}button,input,textarea,.tab,.attach{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--primary);border-radius:9px;padding:9px 13px}textarea,input[type=url]{width:100%;margin-bottom:10px}textarea{resize:vertical;min-height:84px}button,.attach,.tab{cursor:pointer;font-size:13px;font-weight:600}button:hover,.attach:hover,.tab:hover{background:var(--selected)}button:disabled{opacity:.55;cursor:wait}.row,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spread{justify-content:space-between}.primary,.tab.active{background:var(--primary);color:white;border-color:var(--primary)}.primary:hover{background:var(--primary)}article,form,#account,.empty{background:var(--card);border-radius:16px;border:1px solid var(--line);margin:18px 0;padding:20px;box-shadow:0 6px 24px #204a6506;overflow-wrap:anywhere}.tabs{margin:22px 0}.tab{border-radius:24px}.avatar{display:grid;place-items:center;background:var(--line);flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;font:bold 20px var(--serif)}.author{display:flex;gap:11px;align-items:center;min-width:0}.author b{font-size:16px}.author:hover b{text-decoration:underline}.actions{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.actions button,.compact button{font-size:12px;padding:7px 10px}.compact button{border:0;background:var(--paper)}button[aria-pressed=true]{color:var(--primary);background:var(--selected);border-color:var(--accent)}.external{display:block;color:var(--primary);background:var(--paper);border-left:3px solid var(--accent);padding:12px;margin:12px 0;overflow-wrap:anywhere}.external:hover{text-decoration:underline}video{display:block;background:var(--ink);border-radius:13px;width:min(100%,360px,39vh);aspect-ratio:9/16;margin:16px auto;object-fit:contain}#msg{position:sticky;z-index:2;top:10px;background:var(--selected);padding:12px;border-radius:10px}#msg:empty,[hidden]{display:none!important}.delete{margin-left:auto;color:var(--error)}#composer small{margin:2px 0 12px}.attach:focus-within{outline:2px solid var(--primary)}#file{position:absolute;width:1px;height:1px;opacity:0}
+@media(max-width:780px){nav{position:static;width:auto;flex-direction:row;flex-wrap:wrap;padding:10px;gap:2px;font-size:12px}nav a:first-child{width:100%;margin:0}nav a{padding:8px}main{margin:0;padding:24px 12px}article,form,#account{padding:14px}.compact{margin-top:5px}.actions button{padding:8px}.delete{margin:0}.row,.actions{gap:6px}}
+.profile-head{background:linear-gradient(115deg,var(--primary),var(--primary));margin:-20px -20px 20px;padding:26px 20px;color:white;border-radius:16px 16px 0 0}.profile-head .avatar{width:88px;height:88px;color:var(--primary);border:3px solid #fff}.profile-head small{color:var(--selected)}.profile-head h2{margin:0 0 4px;font-size:30px}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px;margin:16px 0}.fact{background:var(--selected);padding:12px;border-radius:8px;white-space:pre-line}.fact a{display:block;color:var(--primary);text-decoration:underline}.fact.wide{grid-column:1/-1}.profile-head .row{justify-content:flex-start;gap:18px}
+@media(max-width:780px){.profile-head{margin:-14px -14px 14px}.profile-head .avatar{width:64px;height:64px}}
+</style><meta name="theme-color" content="#FAF8F5">
+<link rel="icon" href="icons/archer-192.png">
+<link rel="stylesheet" href="archer.css">
+<script src="archer.js"></script>
+</head>
+<body>
+<nav><a href="index.html"><img class="wordmark" src="icons/archer.png" alt="ARCHER"></a><a href="app.html">← Home</a><a class="active" href="wall.html">▤ Social</a><a href="analytics.html">▥ Analytics campanii</a><a href="analytics.html#registru">✓ Plăți și activități</a><a href="trends.html">↗ Analytics</a></nav><button type="button" class="theme-toggle" aria-label="Schimbă tema"></button>
+<main><div class="wrap">
+<div class="row spread"><h1>Social</h1><a id="mine" class="tab" hidden>Profilul meu ↗</a></div>
+<div class="row tabs"><a class="tab" href="wall.html">Recente</a><a class="tab" href="?filter=following">Urmărite</a><a class="tab" href="?filter=reels">▷ Reels</a></div>
+<div id="msg" role="status">Se încarcă…</div>
+<section id="account" hidden></section>
+<form id="composer" hidden>
+<textarea id="body" aria-label="Textul postării" placeholder="Ce vrei să împărtășești cu comunitatea?" maxlength="3000"></textarea>
+<input id="link" type="url" aria-label="Link extern" maxlength="1500" placeholder="Adaugă un link https://… (opțional)">
+<video id="preview" controls playsinline hidden></video>
+<small>Vizibil pentru membrii autentificați. Clipurile verticale se afișează în format 9:16. MP4 sau WebM, maximum 25 MB.</small>
+<div class="row spread"><div class="row"><label class="attach">▷ Adaugă reel<input id="file" type="file" accept="video/mp4,video/webm"></label><button type="button" id="remove" hidden>Elimină clipul</button></div><button class="primary" id="publish">Publică ↗</button></div>
+</form>
+<section id="feed" aria-label="Postări"></section>
+<button id="more" hidden>Mai multe postări ↓</button>
+</div></main></body></html>

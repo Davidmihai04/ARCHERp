@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytics campanii · ARCHER</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:14px/1.6 system-ui}a{color:inherit;text-decoration:none}nav{background:var(--primary);color:var(--muted);position:fixed;inset:0 auto 0 0;width:224px;padding:26px 15px;display:flex;flex-direction:column;gap:8px}nav a{padding:10px;border-radius:8px}nav a:first-child{color:var(--secondary);font-weight:750;font-size:17px;margin-bottom:26px}nav a:hover,nav a.active{background:var(--primary)}main{margin-left:224px;padding:40px 5%;max-width:1450px}h1,h2,strong{font:normal 30px var(--serif),serif;margin:0 0 12px}h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.04em}h2{font-size:23px}p,small{color:var(--muted)}small{display:block;font-size:12px}button,input,select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:6px;max-width:100%;min-width:0;background:var(--card);color:inherit}button,summary{cursor:pointer;font-weight:650}button:hover{background:var(--selected)}.primary{background:var(--primary);color:white;border:0}.primary:hover{background:var(--primary)}button:disabled{opacity:.55}label{display:flex;flex-direction:column;font-size:13px;font-weight:600;gap:5px;min-width:0}input,select{font-weight:400;width:100%}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:14px;align-items:end;margin:16px 0}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.box,details,article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0;overflow-wrap:anywhere}.kpi{height:100%;background:var(--line);padding:16px;border-radius:10px;overflow-wrap:anywhere}.kpi strong{display:block;margin:6px 0;font-size:25px}.bar{height:8px;background:var(--line);border-radius:5px;margin:6px 0 18px}.bar div{background:var(--accent);border-radius:5px;height:100%}#message{position:sticky;top:8px;background:var(--selected);border-radius:8px;padding:12px;z-index:2}#message:empty,[hidden]{display:none!important}.state{color:var(--success);font-weight:700}.error,.disputed{color:var(--error)}.pending{color:var(--error)}summary{color:var(--primary)}.row strong{margin:0;font-size:21px}
+@media(max-width:780px){nav{position:static;width:auto;flex-direction:row;flex-wrap:wrap;padding:10px;gap:2px;font-size:12px}nav a:first-child{width:100%;margin:0}nav a{padding:8px}main{margin:0;padding:24px 14px}.box,details,article{padding:15px}}
+</style>
+<script defer src="analytics.js"></script>
+<meta name="theme-color" content="#FAF8F5">
+<link rel="icon" href="icons/archer-192.png">
+<link rel="stylesheet" href="archer.css">
+<script src="archer.js"></script>
+</head>
+<body>
+<nav><a href="index.html"><img class="wordmark" src="icons/archer.png" alt="ARCHER"></a><a href="app.html">← Home</a><a href="wall.html">▤ Social</a><a href="#analytics">▥ Analytics campanii</a><a href="#registru">✓ Plăți și activități</a><a href="trends.html">↗ Analytics</a></nav><button type="button" class="theme-toggle" aria-label="Schimbă tema"></button>
+<main>
+<div id="message" role="status">Se încarcă…</div>
+<section id="analytics" hidden>
+<h1>Analytics campanii</h1>
+<a href="app.html?profil=edit" class="channel-link">Gestionează conturile asociate în profil ↗</a>
+<p id="intro"></p>
+<details id="entry"><summary>＋ Adaugă sau actualizează o postare</summary>
+<form id="post">
+<div class="grid">
+<label><span id="party">Partener</span><input name="partner" required maxlength="120"></label>
+<label>Campanie<input name="campaign" required maxlength="120"></label>
+<label>Data publicării<input name="day" type="date" required></label>
+<label>Platformă<select name="platform"><option>YouTube</option><option>Instagram</option><option>TikTok</option></select></label>
+<label>Link sau ID postare<input name="media" required maxlength="500"></label>
+<label>Sursa datelor<select name="action"><option value="sync">Preluare prin API</option><option value="manual">Introducere manuală</option></select></label>
+</div>
+<div id="access"><p id="hint"></p><label>Cheie API sau token de acces<input name="token" type="password" autocomplete="off"></label><small>Folosește doar acces autorizat. Cheia se trimite prin server către platformă la fiecare preluare și nu se salvează în baza de date.</small></div>
+<div class="grid" id="manual"><label>Vizualizări<input type="number" min="0" name="views" required></label><label>Aprecieri<input type="number" min="0" name="likes" required></label><label>Comentarii<input type="number" min="0" name="comments" required></label></div>
+<div class="grid"><label><span id="income"></span><input name="income" type="number" step=".01" min="0"></label><label>Costuri (lei)<input type="number" name="cost" step=".01" min="0"></label></div>
+<p>Sumele sunt opționale. Alocă fiecărei postări doar partea ei din buget. Același ID pe aceeași platformă înlocuiește înregistrarea anterioară.</p>
+<button class="primary">Salvează</button> <button type="reset">Resetează</button>
+</form>
+</details>
+<details id="csvbox"><summary>Importă CSV</summary><p>Un rând pentru fiecare postare, maximum 500. Folosește modelul cu separator punct și virgulă. Pentru Instagram este necesar ID-ul numeric.</p><div class="row"><button id="template">Descarcă modelul</button><label>Fișier CSV<input id="csv" type="file" accept=".csv"></label><button id="import">Importă</button></div></details>
+<div class="grid"><label>Partener<select id="filter"></select></label><label>Platformă<select id="network"><option value="">Toate</option><option>YouTube</option><option>Instagram</option><option>TikTok</option></select></label><label>De la<input type="date" id="from"></label><label>Până la<input type="date" id="to"></label></div>
+<div id="stats" class="grid"></div>
+<small>Interacțiunile includ aprecieri și comentarii. Rata se calculează în raport cu vizualizările. ROI = (venituri − costuri) / costuri × 100. Perioada filtrează postările după data publicării, iar cifrele sunt cumulative.</small>
+<div class="box"><h2>Vizualizări pe partener</h2><div id="chart"></div></div>
+<h2>Postări și rezultate</h2><div id="posts"></div>
+</section>
+<section id="registru" hidden>
+<h1>Plăți și activități</h1>
+<p>Brandul declară plata, iar influencerul confirmă încasarea. Influencerul trimite postarea, iar brandul verifică livrabilul. Confirmarea este internă. Platforma nu verifică tranzacții bancare.</p>
+<p id="locked"></p>
+<form class="box" id="request" hidden>
+<h2 id="requestTitle"></h2>
+<div class="grid">
+<label>Partener verificat<select name="partner" required></select></label>
+<label>Campanie<input name="campaign" required maxlength="120"></label>
+<label id="amount">Sumă (lei)<input name="amount" type="number" min=".01" step=".01" required></label>
+<label><span id="ref"></span><input name="reference" maxlength="400" required></label>
+</div>
+<p>Nu introduce date de card, parole sau extrase bancare. După trimitere, doar partenerul poate confirma sau contesta.</p>
+<button class="primary">Trimite pentru confirmare</button>
+</form>
+<div id="balance" class="grid"></div>
+<h2>Istoric</h2><div id="history"></div>
+</section>
+</main></body></html>

@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "ARCHER - Creatori și branduri",
+  "short_name": "ARCHER",
+  "description": "Găsește influenceri și branduri pentru colaborări potrivite.",
+  "lang": "ro-RO",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "theme_color": "#7A1F3D",
+  "background_color": "#FAF8F5",
+  "categories": ["education", "business"],
+  "icons": [
+    { "src": "icons/archer-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/archer-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

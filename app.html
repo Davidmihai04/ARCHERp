@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <meta name="description" content="Descoperă creatori și influenceri pentru următoarea ta colaborare.">
+  <meta name="application-name" content="ARCHER">
+  <link rel="manifest" href="manifest.webmanifest">
+  
+  <title>Descoperă influenceri — ARCHER</title>
+  <style>
+    
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}button,input,select,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}.topbar{height:74px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-weight:750;letter-spacing:-.04em;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:10px}.brand-mark{width:28px;height:28px;background:var(--blue);border-radius:50% 50% 50% 8px;display:grid;place-items:center;color:var(--cyan);font-size:15px}.nav{display:flex;align-items:center;gap:24px;font-size:13px;font-weight:650}.nav a{text-decoration:none;color:var(--muted)}.nav a:hover{color:var(--blue)}.nav .nav-cta,.button{background:var(--blue);color:white;border:0;border-radius:4px;padding:11px 16px;text-decoration:none;font-size:12px;font-weight:750;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}.nav .nav-cta:hover,.button:hover{background:var(--primary)}.button.secondary{color:var(--blue);background:transparent;border:1px solid var(--line)}.button.secondary:hover{background:var(--selected)}.install-button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:30px;background:transparent;color:var(--blue);padding:9px 13px;font-size:11px;font-weight:750;cursor:pointer}.install-button[hidden]{display:none}.install-button:hover{background:var(--selected)}#name-field[hidden],#type-field[hidden]{display:none}
+    .hero{background:var(--blue);color:#fff;padding:62px 0 57px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;right:-60px;top:-210px;border:1px solid #ffffff25;border-radius:50%;width:480px;height:480px;box-shadow:0 0 0 42px #ffffff08,0 0 0 90px #ffffff06}.hero-content{max-width:710px;position:relative;z-index:1}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:10px;font-weight:750;color:var(--line);display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:22px;height:1px;background:var(--cyan)}h1,h2,h3,p{margin-top:0}h1{font:400 clamp(42px,6vw,68px)/1 var(--serif);letter-spacing:-.04em;margin:19px 0}.hero h1 em{color:var(--cyan);font-weight:400}.hero p{color:var(--line);max-width:570px;font-size:15px;line-height:1.75;margin:0}.hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-top:27px}.hero-bottom .button{background:var(--cyan);color:var(--ink)}.hero-bottom .button:hover{background:var(--secondary)}.hero-count{font:italic 16px var(--serif);color:var(--line)}
+    .directory{padding:42px 0 86px}.controls{display:grid;grid-template-columns:1.6fr 1fr auto;gap:12px;align-items:center;margin-bottom:27px}.field-control{background:var(--white);border:1px solid var(--line);border-radius:3px;height:46px;padding:0 13px;color:var(--ink);width:100%;font-size:13px}.field-control:focus,.form-control:focus{outline:2px solid var(--accent);outline-offset:1px}.controls .button{height:46px;padding:0 20px}.directory-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:17px}.directory-heading h2{font:400 29px var(--serif);margin:0}.directory-heading p{font-size:12px;color:var(--muted);margin:0}.results-count{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.creator-card{background:var(--white);border:1px solid var(--line);border-radius:5px;overflow:hidden;display:flex;flex-direction:column;min-width:0}.card-cover{background:linear-gradient(135deg,var(--line),var(--paper));height:94px;position:relative}.avatar{width:82px;height:82px;border-radius:50%;object-fit:cover;background:var(--line);border:4px solid var(--white);position:absolute;left:20px;bottom:-37px}.avatar-placeholder{display:grid;place-items:center;font:400 28px var(--serif);color:var(--blue)}.card-body{padding:45px 20px 19px;display:flex;flex-direction:column;flex:1}.creator-domain{color:var(--primary);font-size:10px;text-transform:uppercase;font-weight:750;letter-spacing:.12em}.creator-card h3{font:400 24px/1.1 var(--serif);margin:5px 0 12px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 13px}.metric{background:var(--paper);padding:9px 10px}.metric strong{display:block;font:400 18px var(--serif);color:var(--blue)}.metric span{display:block;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.audience-line{font-size:11px;color:var(--muted);line-height:1.65;margin-bottom:15px}.platform-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:17px}.platform-tags span,.interest-tags span{font-size:10px;border:1px solid var(--line);color:var(--muted);border-radius:20px;padding:4px 8px}.card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}.rate{font-weight:750;font-size:12px;color:var(--blue)}.card-footer .button{padding:9px 12px;font-size:10px}.empty{grid-column:1/-1;text-align:center;padding:56px 20px;border:1px dashed var(--line);background:var(--paper)}.empty-icon{font-size:28px;color:var(--muted)}.empty h3{font:400 26px var(--serif);margin:8px}.empty p{color:var(--muted);font-size:13px;max-width:450px;margin:0 auto 17px}.notice{font-size:12px;color:var(--muted);margin-top:14px;min-height:20px}
+    .modal{position:fixed;inset:0;background:#112b3db5;z-index:10;display:none;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal-box{background:var(--white);width:min(670px,100%);max-height:min(92vh,900px);overflow:auto;border-radius:6px;box-shadow:0 20px 70px #112b3d35}.modal-box.narrow{width:min(450px,100%)}.modal-head{padding:20px 24px 14px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:18px}.modal-head h2{font:400 28px var(--serif);margin:0}.modal-head p{font-size:12px;color:var(--muted);margin:5px 0 0}.close{border:0;background:var(--selected);width:32px;height:32px;border-radius:50%;color:var(--blue);font-size:19px;cursor:pointer}.modal-content{padding:21px 24px 24px}.tabs{display:flex;gap:8px;margin-bottom:18px}.tab{border:0;background:transparent;color:var(--muted);padding:8px 11px;border-bottom:2px solid transparent;cursor:pointer;font-size:12px;font-weight:700}.tab.active{color:var(--blue);border-color:var(--accent)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.form-field{display:flex;flex-direction:column;gap:5px;min-width:0}.form-field.full{grid-column:1/-1}.form-field label{font-size:11px;font-weight:700;color:var(--muted)}.form-control{border:1px solid var(--line);background:#fff;border-radius:3px;padding:10px 11px;width:100%;color:var(--ink);font-size:12px}.form-control::placeholder{color:var(--muted)}.form-field small{font-size:10px;color:var(--muted)}.form-field textarea{resize:vertical;min-height:80px}.form-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:17px}.check-row{display:flex;align-items:flex-start;gap:9px;font-size:11px;color:var(--muted)}.check-row input{margin-top:3px;accent-color:var(--blue)}.photo-row{display:flex;align-items:center;gap:14px}.photo-preview{width:65px;height:65px;border-radius:50%;object-fit:cover;background:var(--line)}.profile-view{padding:24px}.profile-top{display:flex;gap:20px;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--line)}.profile-top .avatar{position:static;border-color:var(--selected);flex:0 0 100px;width:100px;height:100px}.profile-top h2{font:400 34px var(--serif);margin:4px 0}.profile-top p{color:var(--muted);font-size:12px;margin:0}.profile-section{padding:17px 0;border-bottom:1px solid var(--line)}.profile-section h3{font:700 10px var(--sans);text-transform:uppercase;letter-spacing:.11em;color:var(--muted);margin-bottom:9px}.profile-section p{white-space:pre-line;font-size:13px;color:var(--ink);margin:0;line-height:1.8}.profile-links{display:flex;gap:8px;flex-wrap:wrap}.profile-links a{font-size:11px;color:var(--blue);text-decoration:none;padding:7px 10px;background:var(--paper);border-radius:3px}.profile-links a:hover{text-decoration:underline}.profile-metrics{display:flex;gap:9px;flex-wrap:wrap}.profile-metrics .metric{min-width:125px}.profile-actions{display:flex;gap:9px;margin-top:18px}
+    .verification-note{background:var(--selected);border-left:3px solid var(--accent);color:var(--primary);padding:12px 14px;font-size:12px;line-height:1.65;margin:14px 0}.verification-note[hidden],#name-field[hidden],#type-field[hidden]{display:none}
+    @media(max-width:850px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{grid-template-columns:1fr 1fr}.controls .button{grid-column:1/-1}.nav{gap:14px}}
+    @media(max-width:560px){.wrap{width:calc(100% - 30px)}.topbar{height:64px}.brand{font-size:16px}.nav{gap:8px}.nav a:not(.nav-cta){display:none}.nav .nav-cta{font-size:10px;padding:9px 11px}.install-button.is-visible{font-size:9px;padding:8px}.hero{padding:48px 0 43px}.hero-bottom{align-items:flex-start;flex-direction:column}.hero-count{font-size:14px}.directory{padding:29px 0 60px}.controls{grid-template-columns:1fr}.controls .button{grid-column:auto}.directory-heading{align-items:flex-start;flex-direction:column;gap:5px}.directory-heading h2{font-size:26px}.cards{grid-template-columns:1fr}.card-body{padding-left:17px;padding-right:17px}.form-grid{grid-template-columns:1fr}.form-field.full{grid-column:auto}.modal{padding:9px}.modal-box{max-height:96vh}.modal-head,.modal-content{padding-left:17px;padding-right:17px}.profile-top{align-items:flex-start}.profile-top h2{font-size:27px}.form-actions{align-items:stretch;flex-direction:column}.form-actions .button{width:100%}}
+      .sidebar[hidden]{display:none}.sidebar{position:fixed;z-index:5;left:0;top:74px;bottom:0;width:235px;padding:24px 14px;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px}.sidebar-label{padding:9px 12px 4px;color:var(--muted);font-size:9px;font-weight:750;letter-spacing:.13em;text-transform:uppercase}.side-link{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:var(--muted);text-decoration:none;padding:11px 12px;border-radius:4px;text-align:left;font-size:12px;font-weight:650;cursor:pointer}.side-link:hover,.side-link.active{background:var(--selected);color:var(--blue)}.side-icon{width:24px;height:24px;display:grid;place-items:center;border:1px solid var(--line);border-radius:7px;color:var(--blue);font-size:13px}.side-link.active .side-icon{background:var(--blue);border-color:var(--blue);color:#fff}.side-spacer{flex:1}.app-main{transition:margin .15s}.sidebar:not([hidden])~.app-main{margin-left:235px}.app-main .wrap{width:min(1160px,calc(100% - 48px))}
+    @media(max-width:700px){.sidebar{top:64px;bottom:auto;width:100%;height:64px;padding:6px 10px;display:flex;flex-direction:row;align-items:center;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.sidebar-label,.side-spacer{display:none}.side-link{width:auto;flex:0 0 auto;gap:7px;padding:8px;font-size:10px}.side-icon{width:22px;height:22px}.sidebar:not([hidden])~.app-main{margin-left:0;padding-top:68px}}</style>
+<meta name="theme-color" content="#FAF8F5">
+<link rel="icon" href="icons/archer-192.png">
+<link rel="stylesheet" href="archer.css">
+<script src="archer.js"></script>
+<style>
+  .topbar{position:sticky;top:0;z-index:6;background:transparent}
+  .topbar::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 50%;width:100vw;transform:translateX(-50%);background:var(--card);border-bottom:1px solid var(--line);pointer-events:none}
+</style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="index.html"><img class="wordmark" src="icons/archer.png" alt="ARCHER"></a>
+    <nav class="nav" aria-label="Navigare principală"><a href="index.html">Acasă</a><a href="#directory">Descoperă</a><button class="install-button" id="install-app" type="button">Instalează aplicația ↓</button><a class="nav-cta" id="account-action" href="#cont">Creează profil <span aria-hidden="true">↗</span></a></nav><button type="button" class="theme-toggle" aria-label="Schimbă tema"></button>
+  </header>
+  <aside class="sidebar" id="app-sidebar" aria-label="Navigare aplicatie" hidden>
+    <div class="sidebar-label">Descoperă</div>
+    <a class="side-link" href="wall.html"><span class="side-icon" aria-hidden="true">▤</span>Social</a>
+    <a class="side-link" href="trends.html"><span class="side-icon" aria-hidden="true">↗</span>Analytics</a>
+    <button class="side-link active" data-page="influencers"><span class="side-icon" aria-hidden="true">&#x2315;</span>Influenceri</button>
+    <button class="side-link" data-page="businesses"><span class="side-icon" aria-hidden="true">&#x25A6;</span>Branduri</button>
+    <a class="side-link" href="analytics.html"><span class="side-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2"><path d="M3 14V9M8 14V2M13 14V6"/></svg></span>Analytics campanii</a>
+    <a class="side-link" href="analytics.html#registru"><span class="side-icon" aria-hidden="true">✓</span>Plăți și activități</a>
+    <div class="sidebar-label">Contul meu</div>
+    <button class="side-link" data-page="profile"><span class="side-icon" aria-hidden="true">&#x2659;</span>Profilul meu</button>
+    <button class="side-link" data-page="verification"><span class="side-icon" aria-hidden="true">&#x2713;</span>Verificare</button>
+    <div class="side-spacer"></div>
+    <a class="side-link" href="index.html"><span class="side-icon" aria-hidden="true">&#x2302;</span>Pagina principală</a>
+    <button class="side-link" id="sidebar-logout"><span class="side-icon" aria-hidden="true">&#x21AA;</span>Deconectare</button>
+  </aside>
+  <main class="app-main">
+    <section class="hero"><div class="wrap hero-content"><div class="eyebrow">Comunitatea creatorilor</div><h1>Descoperă oameni<br>cu <em>voce proprie.</em></h1><p>Caută creatori după domeniu, platformă și tipul de audiență. Sau creează-ți profilul ca brandurile să te găsească pentru colaborări potrivite.</p><div class="hero-bottom"><button class="button" id="hero-create">Creează profilul tău <span aria-hidden="true">↗</span></button><div class="hero-count" id="hero-count">Profiluri publice verificate de comunitate</div></div></div></section>
+    <section class="wrap directory" id="directory">
+      <div class="tabs directory-tabs"><button class="tab active" data-directory="influencers">Influenceri</button><button class="tab" data-directory="businesses">Branduri</button></div><div class="controls"><input class="field-control" id="search" type="search" placeholder="Caută nume, interese sau platformă…" aria-label="Caută influenceri"><select class="field-control" id="domain-filter" aria-label="Filtrează după domeniu"><option value="">Toate domeniile</option><option>Fitness</option><option>Beauty</option><option>Lifestyle</option><option>Gaming</option><option>Educație</option><option>Food</option><option>Travel</option><option>Fashion</option><option>Altele</option></select><button class="button" id="search-button">Caută creatori <span aria-hidden="true">⌕</span></button></div>
+      <div class="directory-heading"><div><h2>Creatori de descoperit</h2><p>Profiluri publice cu informații adăugate chiar de creatori.</p></div><div class="results-count" id="results-count"></div></div>
+      <div class="cards" id="cards" aria-live="polite"></div><div class="notice" id="notice" role="status"></div>
+    </section>
+  </main>
+  <footer class="wrap" style="border-top:1px solid var(--line);padding:22px 0 30px;display:flex;justify-content:space-between;gap:12px;color:#738796;font-size:11px"><a class="brand" href="index.html"><img class="wordmark" src="icons/archer.png" alt="ARCHER"></a><span>Profilurile publice sunt gestionate de creatori.</span><a href="#directory">Înapoi sus ↑</a></footer>
+
+
+  <div class="modal" id="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-title"><div class="modal-box"><div class="modal-head"><div><h2 id="profile-title">Profilul meu de influencer</h2><p>Completează informațiile pe care vrei să le vadă brandurile.</p></div><button class="close" data-close="profile-modal" aria-label="Închide">×</button></div><div class="modal-content"><form id="profile-form"><div class="form-grid">
+    <div class="form-field"><label for="profile-name">Nume afișat *</label><input class="form-control" id="profile-name" name="name" required maxlength="100" placeholder="Ex.: Alex Popa"></div>
+    <div class="form-field"><label for="profile-domain">Domeniu de activitate *</label><select class="form-control" id="profile-domain" name="domain" required><option value="">Alege domeniul</option><option>Fitness</option><option>Beauty</option><option>Lifestyle</option><option>Gaming</option><option>Educație</option><option>Food</option><option>Travel</option><option>Fashion</option><option>Altele</option></select></div>
+    <div class="form-field"><label for="social-platform">Cont folosit pentru verificare *</label><select class="form-control" id="social-platform" name="social_platform" required><option value="">Alege platforma</option><option>Instagram</option><option>TikTok</option><option>YouTube</option></select></div>
+    <div class="form-field"><label for="social-username">Nume de utilizator pe platformă *</label><input class="form-control" id="social-username" name="social_username" required maxlength="31" placeholder="Se completează după asociere" readonly><small>Numele și audiența se completează automat după asocierea contului ales în secțiunea de mai jos.</small></div>
+    <div class="form-field full" id="profile-sync" hidden>
+      <small id="sync-status" role="status"></small>
+      <small>Asociază platforma aleasă din secțiunea „Conturi asociate” pentru a prelua numele și audiența. Profilul nu poate fi salvat fără aceste date.</small>
+    </div>
+    <div class="form-field full" id="channel-management">
+      <div>
+        <h3>Conturi asociate</h3>
+        <p>Conectează sau gestionează conturile sociale folosite pentru profil și statistici.</p>
+        <div id="channel-list"></div>
+        <small>Tokenurile sunt folosite doar de server. Statisticile importate sunt private și expiră după 28 de zile.</small>
+        <p id="channel-status" role="status"></p>
+      </div>
+    </div>
+    <div class="form-field full"><div class="verification-note" style="margin:0">Pentru a preveni profilurile false, vei primi un cod unic. Adaugă-l temporar în bio-ul public al contului social ales. Un administrator verifică username-ul și codul înainte ca profilul să apară pe pagina Home.</div></div>
+    <div class="form-field full"><label for="profile-photo">Fotografie de profil (opțional)</label><div class="photo-row"><img class="photo-preview" id="photo-preview" hidden alt="Previzualizare fotografie"><input class="form-control" id="profile-photo" type="file" accept="image/png,image/jpeg,image/webp"><input type="hidden" id="photo-data"></div><small>JPG, PNG sau WebP, maximum 2 MB. Fără fotografie se afișează inițiala numelui.</small></div>
+    <div class="form-field" id="channel-audience" hidden><label for="profile-platforms">Urmăritori sau abonați</label><input class="form-control" id="profile-platforms" readonly></div>
+    <div class="form-field"><label for="profile-age">Vârsta audienței · opțional</label><input class="form-control" id="profile-age" name="audience_age" maxlength="100" placeholder="Ex.: 18–24 (55%), 25–34 (35%)"></div>
+    <div class="form-field"><label for="profile-country">Țara principală a audienței · opțional</label><input class="form-control" id="profile-country" name="audience_country" maxlength="160" placeholder="Ex.: România (82%), Moldova (8%)"></div>
+    <div class="form-field"><label for="profile-interests">Interesele audienței · opțional</label><input class="form-control" id="profile-interests" name="interests" maxlength="500" placeholder="Ex.: wellness, modă, călătorii"></div>
+    <div class="form-field full"><label for="profile-rates">Tarife orientative</label><textarea class="form-control" id="profile-rates" name="rates" maxlength="1000" placeholder="Ex.: Reel de la 500 lei; Story de la 200 lei"></textarea><small>Poți menționa moneda și ce include tariful.</small></div>
+    <div class="form-field full"><label for="profile-collabs">Colaborări anterioare</label><textarea class="form-control" id="profile-collabs" name="collaborations" maxlength="1500" placeholder="Brand sau proiect — formatul colaborării (câte una pe rând)"></textarea></div>
+    <div class="form-field full"><label for="profile-portfolio">Portofoliu de conținut</label><textarea class="form-control" id="profile-portfolio" name="portfolio" maxlength="2000" placeholder="Adaugă linkuri către exemple de conținut, câte unul pe rând"></textarea><small>Folosește linkuri publice complete, începând cu https://</small></div>
+    <div class="form-field full"><label class="check-row"><input id="profile-public" type="checkbox" checked><span><b>Publică profilul pe pagina Home.</b> Numele și datele completate vor fi vizibile vizitatorilor site-ului.</span></label></div>
+    </div><div class="verification-note" id="verification-note" role="status" hidden></div><div class="notice" id="profile-notice" role="status"></div><div class="form-actions"><button class="button secondary" id="logout-button" type="button">Deconectare</button><button class="button" id="profile-save-button" type="submit" disabled>Salvează profilul</button></div></form></div></div></div>
+
+  <div class="modal" id="business-modal" role="dialog" aria-modal="true" aria-labelledby="business-title"><div class="modal-box"><div class="modal-head"><div><h2 id="business-title">Profilul companiei</h2><p>Verificarea are doi pași: CUI în registrul ANAF, apoi dovada controlului unui canal oficial.</p></div><button class="close" data-close="business-modal" aria-label="Închide">×</button></div><div class="modal-content"><form id="business-form"><div class="form-field full" style="margin-bottom:18px"><label for="business-cui-input">Pasul 1 · CUI-ul companiei *</label><div style="display:flex;gap:8px;flex-wrap:wrap"><input class="form-control" id="business-cui-input" maxlength="20" placeholder="Ex.: 12345678 sau RO12345678" style="flex:1;min-width:190px"><button class="button" id="business-lookup-button" type="button">Verifică CUI</button></div><small>Denumirea juridică este completată automat din datele publice ANAF. CUI-ul confirmă firma din registru, nu faptul că reprezinți compania.</small><div class="verification-note" id="business-lookup-result" role="status" hidden></div></div><div id="business-proof-step" hidden style="margin:0 0 18px"><div class="form-grid"><div class="form-field"><label for="business-proof-type">Pasul 2 · Canal oficial</label><select class="form-control" id="business-proof-type"><option value="website">Website-ul oficial</option><option value="social">Cont social oficial</option></select></div><div class="form-field"><label for="business-proof-url">Link public *</label><input class="form-control" id="business-proof-url" type="url" placeholder="https://firma.ro" maxlength="500"></div><div class="form-field full"><small>Generează codul și publică-l pe website (de exemplu, în pagina Despre) sau în bio-ul contului social oficial. Administratorul va verifica atât codul, cât și legătura sursei cu firma.</small><button class="button secondary" id="business-proof-button" type="button" style="margin-top:8px">Generează cod unic</button><div class="verification-note" id="business-proof-code" role="status" hidden></div></div></div></div><fieldset id="business-profile-fields" disabled style="border:0;padding:0;margin:0;min-width:0"><div class="form-grid">
+    <div class="form-field"><label for="business-brand">Denumirea brandului *</label><input class="form-control" id="business-brand" name="brand_name" required maxlength="120"></div>
+    <div class="form-field"><label for="business-legal">Denumirea juridică a companiei *</label><input class="form-control" id="business-legal" name="legal_name" required maxlength="200" readonly><input type="hidden" id="business-cui" name="cui"></div>
+    <div class="form-field"><label for="business-domain">Domeniul de activitate *</label><input class="form-control" id="business-domain" name="domain" required maxlength="100" placeholder="Ex.: Beauty, Food, Tehnologie"></div>
+    <div class="form-field"><label for="business-size">Dimensiunea companiei *</label><select class="form-control" id="business-size" name="company_size" required><option value="">Alege dimensiunea</option><option>1–10 angajați</option><option>11–50 angajați</option><option>51–250 angajați</option><option>251–1000 angajați</option><option>Peste 1000 de angajați</option></select></div>
+    <div class="form-field"><label for="business-hq">Localizarea sediului *</label><input class="form-control" id="business-hq" name="headquarters" required maxlength="200" placeholder="Oraș, țară"></div>
+    <div class="form-field full"><label for="business-website">Website oficial</label><input class="form-control" id="business-website" name="website" type="url" maxlength="300" placeholder="https://exemplu.ro"></div>
+    <div class="form-field full"><label for="business-socials">Conturi de social media</label><textarea class="form-control" id="business-socials" name="socials" maxlength="1200" placeholder="Instagram: https://instagram.com/brand&#10;TikTok: https://tiktok.com/@brand"></textarea><small>Un cont pe fiecare rând, în format Platformă: link.</small></div>
+    <div class="form-field full"><label for="business-description">Descrierea companiei *</label><textarea class="form-control" id="business-description" name="description" required maxlength="2000"></textarea></div>
+    <div class="form-field full"><label for="business-values">Misiunea și valorile brandului *</label><textarea class="form-control" id="business-values" name="mission_values" required maxlength="1500"></textarea></div>
+    <div class="form-field full"><label for="business-products">Produsele și serviciile comercializate *</label><textarea class="form-control" id="business-products" name="products_services" required maxlength="2000"></textarea></div>
+    <div class="form-field full"><label>Logo-ul brandului *</label><div class="photo-row"><img class="photo-preview" id="business-logo-preview" alt="Previzualizare logo"><input class="form-control" id="business-logo-file" type="file" accept="image/png,image/jpeg,image/webp"><input type="hidden" id="business-logo-data"></div><small>PNG, JPG sau WebP, maximum 2 MB.</small></div>
+    <div class="form-field full"><label class="check-row"><input id="business-public" type="checkbox" checked><span><b>Publică profilul pe pagina Home.</b> Va deveni vizibil după aprobarea companiei.</span></label></div>
+    </div></fieldset><div class="verification-note" id="business-verification" role="status" hidden></div><div class="notice" id="business-notice" role="status"></div><div class="form-actions"><button class="button secondary" id="business-logout" type="button">Deconectare</button><button class="button" id="business-save-button" type="submit" disabled>Salvează profilul</button></div></form></div></div></div>
+  <div class="modal" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-name"><div class="modal-box"><div class="modal-head"><div><div class="eyebrow" style="color:#668496">Profil de creator</div></div><button class="close" data-close="detail-modal" aria-label="Închide">×</button></div><div class="profile-view" id="detail-content"></div></div></div>
+
+  <script src="channels.js"></script>
+  <script>
+    (() => {
+      const $ = (selector) => document.querySelector(selector);
+      const cards = $('#cards');
+      const notice = $('#notice');
+      let me = null;
+      let profiles = [];
+      let directoryMode = "influencers";
+      let verifiedBusinessCui = '';
+      let currentBusinessClaim = null;
+      let installPrompt;
+      if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) $('#install-app').hidden = true;
+
+      const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      const safeUrl = (value = '') => { try { const u = new URL(value); return ['https:','http:'].includes(u.protocol) ? u.href : ''; } catch { return ''; } };
+      const formatNumber = (value) => new Intl.NumberFormat('ro-RO').format(Number(value) || 0);
+      const parsedPlatforms = (text = '') => text.split(/\r?\n/).map((line) => { const i = line.lastIndexOf(':'); return i > 0 ? {name:line.slice(0,i).trim(),followers:line.slice(i+1).trim()} : null; }).filter((item) => item && item.name && item.followers);
+      const totalFollowers = (text) => parsedPlatforms(text).reduce((sum, item) => sum + (Number(item.followers.replace(/[^\d]/g,'')) || 0), 0);
+      const socialUrl = (platform, username) => platform === 'Instagram' ? `https://www.instagram.com/${encodeURIComponent(username)}/` : `https://www.${platform === 'YouTube' ? 'youtube' : 'tiktok'}.com/@${encodeURIComponent(username)}`;
+      const modal = (id, open = true) => { const el = document.getElementById(id); el.classList.toggle('open',open); document.body.style.overflow = document.querySelector('.modal.open') ? 'hidden' : ''; };
+      const setNotice = (el, message, error = false) => { el.textContent = message || ''; el.style.color = error ? 'var(--error)' : 'var(--success)'; };
+      const api = async (path, options = {}) => { const response = await fetch(path, {credentials:'same-origin', ...options, headers:{'Content-Type':'application/json', ...(options.headers || {})}}); const data = await response.json().catch(() => ({})); if (!response.ok) { const error = new Error(data.error || 'A apărut o eroare. Încearcă din nou.'); error.status = response.status; throw error; } return data; };
+      window.addEventListener('beforeinstallprompt',(event) => { event.preventDefault(); installPrompt = event; $('#install-app').classList.add('is-visible'); });
+      $('#install-app').addEventListener('click',async () => { if (!installPrompt) { const instructions = /Android/i.test(navigator.userAgent) ? 'Pe Android, deschide meniul ⋮ din Chrome și alege „Instalează aplicația” sau „Adaugă la ecranul de pornire”.' : navigator.brave ? 'În Brave, deschide meniul principal și alege „Salvare și partajare” → „Instalează aplicația”.' : /Windows/i.test(navigator.userAgent) ? 'În Edge sau Chrome pe Windows, folosește pictograma de instalare din bara de adrese sau meniul browserului → „Instalează aplicația”.' : 'Deschide meniul browserului și caută opțiunea „Instalează aplicația” sau „Adaugă la ecranul principal”.'; window.alert(instructions + '\n\nDacă opțiunea lipsește, deschide site-ul prin HTTPS sau localhost într-un browser compatibil.'); return; } installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; });
+      window.addEventListener('appinstalled',() => { installPrompt = null; $('#install-app').hidden = true; });
+
+      function renderCards(items) {
+        $('#results-count').textContent = `${items.length} ${items.length === 1 ? 'profil' : 'profiluri'}`;
+        if (!items.length) {
+          cards.innerHTML = '<div class="empty"><h3>Nu am găsit influenceri.</h3><p>Încearcă alt nume sau domeniu.</p></div>';
+          return;
+        }
+        cards.innerHTML = items.map((p) => {
+          const platforms = parsedPlatforms(p.platforms);
+          const platformNames = platforms.slice(0,4).map((item) => `<span>${escapeHtml(item.name)}</span>`).join('');
+          const audience = [p.audience_country, p.interests].filter(Boolean).join(' · ') || 'Audiență în curs de completare';
+          const photo = p.photo ? `<img class="avatar" src="${escapeHtml(p.photo)}" alt="Fotografia lui ${escapeHtml(p.name)}">` : `<div class="avatar avatar-placeholder" aria-hidden="true">${escapeHtml((p.name || '?').slice(0,1).toUpperCase())}</div>`;
+          return `<article class="creator-card"><div class="card-cover">${photo}</div><div class="card-body"><div class="creator-domain">${escapeHtml(p.domain || 'Creator')} · Verificat</div><h3>${escapeHtml(p.name)}</h3><div class="audience-line">@${escapeHtml(p.social_username)} · ${escapeHtml(p.social_platform)}</div>${p.platforms ? `<div class="metrics"><div class="metric"><strong>${formatNumber(totalFollowers(p.platforms))}</strong><span>urmăritori total</span></div></div>` : ''}<div class="audience-line">${escapeHtml(audience)}</div><div class="platform-tags">${platformNames}</div><div class="card-footer"><span class="rate">${p.rates ? 'Tarife disponibile' : 'Tarif la cerere'}</span><button class="button" data-action="detail" data-id="${p.id}">Vezi profilul ↗</button></div></div></article>`;
+        }).join('');
+      }
+
+      async function loadProfiles() {
+        setNotice(notice, '');
+        const params = new URLSearchParams();
+        if ($('#search').value.trim()) params.set('q',$('#search').value.trim());
+        if ($('#domain-filter').value) params.set('domain',$('#domain-filter').value);
+        if (directoryMode === 'businesses') {
+          try {
+            const data = await api(`/api/businesses?${params}`); profiles = data.businesses || [];
+            $('#results-count').textContent = `${profiles.length} ${profiles.length === 1 ? 'brand' : 'branduri'}`;
+            cards.innerHTML = profiles.length ? profiles.map((b) => `<article class="creator-card"><div class="card-cover"><img class="avatar" style="border-radius:16px" src="${escapeHtml(b.logo)}" alt="Logo ${escapeHtml(b.brand_name)}"></div><div class="card-body"><div class="creator-domain">${escapeHtml(b.domain)} · Companie verificată</div><h3>${escapeHtml(b.brand_name)}</h3><div class="audience-line">${escapeHtml(b.headquarters)} · ${escapeHtml(b.company_size)}</div><p class="audience-line">${escapeHtml(b.description)}</p><div class="card-footer"><span class="rate">Partener pentru creatori</span><button class="button" data-action="business-detail" data-id="${b.id}">Vezi brandul ↗</button></div></div></article>`).join('') : '<div class="empty"><h3>Nu am găsit branduri.</h3><p>Încearcă alt nume sau domeniu.</p></div>';
+            $('#hero-count').textContent = `${data.total} branduri verificate`;
+          } catch (error) { cards.innerHTML = ''; setNotice(notice, error.message, true); }
+          return;
+        }
+        try { const data = await api(`/api/profiles?${params}`); profiles = data.profiles || []; renderCards(profiles); $('#hero-count').textContent = `${data.total} profiluri publice de creatori`; }
+        catch (error) { renderCards([]); setNotice(notice, `${error.message} Pornește aplicația folosind server.py.`, true); }
+      }
+
+      function requireLogin() { location.replace('index.html#login'); }
+      let linkedAccounts = {}, configuredPlatforms = [];
+      function populateChannel() {
+        const platform = $('#social-platform').value;
+        const input = $('#social-username');
+        const account = linkedAccounts[platform];
+        const saveButton = $('#profile-save-button');
+        saveButton.disabled = true;
+        $('#channel-audience').hidden = true;
+        $('#profile-platforms').value = '';
+        $('#profile-sync').hidden = !platform;
+        if (!platform) {
+          input.value = '';
+          return;
+        }
+        const status = $('#sync-status');
+        if (!account) {
+          input.value = '';
+          status.textContent = configuredPlatforms.includes(platform)
+            ? 'Asociază contul ' + platform + ' din secțiunea „Conturi asociate” de mai jos.'
+            : 'Autentificarea ' + platform + ' nu este configurată încă.';
+          return;
+        }
+        const username = account.username || '';
+        if (!username) {
+          status.textContent = 'Platforma nu a furnizat numele de utilizator. Reautentifică-te cu acces la profil.';
+          return;
+        }
+        input.value = username;
+        if (account.audience == null) {
+          status.textContent = 'Numărul de urmăritori nu este disponibil.';
+          return;
+        }
+        $('#channel-audience').hidden = false;
+        $('#profile-platforms').value = platform + ': ' + formatNumber(account.audience);
+        status.textContent = '@' + username + ' · ' + formatNumber(account.audience) +
+          (platform === 'YouTube' ? ' abonați' : ' urmăritori') + ' · ' + new Date(account.updated * 1000).toLocaleString('ro-RO');
+        saveButton.disabled = false;
+      }
+      async function refreshChannels(initial = false) {
+        if (me?.account_type !== 'influencer' || !$('#profile-modal')?.classList.contains('open')) return;
+        try {
+          const result = await api('/api/channels');
+          linkedAccounts = result.accounts;
+          configuredPlatforms = result.oauth;
+          window.renderChannelAssociations?.(result);
+          const platforms = Object.keys(linkedAccounts);
+          if (initial && !$('#social-platform').value && platforms.length === 1) $('#social-platform').value = platforms[0];
+          populateChannel();
+        } catch {
+          $('#sync-status').textContent = 'Conectarea nu este disponibilă acum.';
+        }
+      }
+      $('#social-platform').onchange = () => {
+        populateChannel();
+      };
+      if ('BroadcastChannel' in window) {
+        const updates = new BroadcastChannel('archer-channels');
+        updates.onmessage = () => refreshChannels();
+      }
+
+      function adminPanel(stats) {
+        $('.hero .eyebrow').textContent = 'Administrator · Previzualizare';
+        $('.hero h1').textContent = 'Panou de administrare';
+        $('.hero p').textContent = stats
+          ? 'În așteptarea verificării · Influenceri ' + stats.creators + ' · Branduri ' + stats.brands
+          : 'Explorează pagina Home și formularele de profil.';
+        $('#account-action').textContent = 'Formular influencer';
+        $('#hero-create').textContent = 'Previzualizare Business';
+        $('[data-page="profile"]').lastChild.textContent = 'Formular influencer';
+        $('[data-page="verification"]').lastChild.textContent = 'Verificare Business';
+        $('#business-proof-step').hidden = false;
+        $('#business-proof-code').hidden = false;
+        $('#business-proof-code').textContent = 'Exemplu de cod · CCS-DEMO1234. Înregistrarea reală generează un cod unic pentru canalul oficial.';
+        for (const form of [$('#profile-form'), $('#business-form')]) {
+          form.querySelectorAll('input,textarea,select,button').forEach(control => control.disabled = true);
+          form.querySelector('.form-actions').style.display = 'none';
+          const info = document.createElement('div');
+          info.className = 'verification-note';
+          info.textContent = 'Previzualizare administrator · Datele nu se salvează.';
+          form.prepend(info);
+        }
+      }
+
+      $('#app-sidebar').addEventListener('click', event => {
+        const page = event.target.closest('[data-page]')?.dataset.page;
+        if (page === 'profile') {
+          if (me.account_type === 'admin') openProfileEditor();
+          else location.href='wall.html?account='+me.id;
+        }
+        if (page === 'verification') {
+          if (me.account_type === 'admin') modal('business-modal');
+          else openProfileEditor();
+        }
+        if (page === 'influencers' || page === 'businesses') {
+          document.querySelector('[data-directory="' + page + '"]').click();
+          $('#directory').scrollIntoView();
+        }
+      });
+      $('#sidebar-logout').onclick = async () => {
+        try {
+          await api('/api/logout',{method:'POST',body:'{}'});
+          location.replace('index.html');
+        } catch (error) { setNotice(notice,error.message,true); }
+      };
+      async function checkSession() {
+        try {
+          const data = await api('/api/me'); me = data.user; $('#app-sidebar').hidden = false;
+          $('#account-action').textContent = 'Profilul meu ↗'; $('#account-action').href = '#profil';
+          if (me.account_type === 'admin') adminPanel(data.overview);
+          const query = new URLSearchParams(location.search);
+          const intent = query.get('profil');
+          const syncOutcome = query.get('sync');
+          history.replaceState(null,'','app.html');
+          if (me.account_type !== 'admin') {
+            const business = me.account_type === 'business';
+            const profile = business ? data.business_profile : data.profile;
+            $(business ? '#profile-modal' : '#business-modal')?.remove();
+            $('[data-page="profile"]').lastChild.textContent = business ? 'Profilul firmei' : 'Profil influencer';
+            $('[data-page="verification"]').lastChild.textContent = business ? 'Verificare firmă' : 'Verificare socială';
+            $('#hero-create').textContent = profile ? 'Editează profilul' : 'Completează profilul';
+            $('.hero .eyebrow').textContent = 'Conectat · ' + me.name;
+            $('#account-action').href='wall.html?account='+me.id;
+            if ((intent==='nou' && !profile) || intent==='edit') {
+              await openProfileEditor();
+              if (syncOutcome) $('#channel-status').textContent = syncOutcome === 'ok'
+                ? 'Contul a fost asociat și datele au fost actualizate.'
+                : 'Asocierea nu a reușit. Verifică sesiunea și permisiunile contului.';
+            }
+          }
+          await loadProfiles();
+          return true;
+        } catch (error) {
+          if (!me && error.status === 401 && new URLSearchParams(location.search).get('preview') === 'public') {
+            $('#app-sidebar').hidden = true;
+            $('#account-action').textContent = 'Autentificare ↗';
+            $('#account-action').href = 'index.html#login';
+            $('.hero .eyebrow').textContent = 'Previzualizare temporară';
+            $('#hero-create').textContent = 'Autentifică-te pentru a crea profil';
+            await loadProfiles();
+            return true;
+          }
+          if (!me) requireLogin();
+          else setNotice(notice,'Nu am putut încărca pagina Home. Reîncarcă pagina.',true);
+          return false;
+        }
+      }
+      async function openProfileEditor(event) {
+        if (me?.account_type === 'admin') {
+          const business = event?.currentTarget === $('#hero-create');
+          modal(business ? 'business-modal' : 'profile-modal');
+          return;
+        }
+        if (!me) return requireLogin();
+        if (me.account_type === 'business') { await openBusinessEditor(); return; }
+        try {
+          const data = await api('/api/me'); me = data.user;
+          if (me.account_type !== 'influencer') return location.reload();
+          const p = data.profile || {};
+          ['name','domain','social_platform','social_username','platforms','audience_age','audience_country','interests','rates','collaborations','portfolio'].forEach((key) => { const field = document.getElementById(`profile-${key.replace('_','-')}`) || document.querySelector(`[name="${key}"]`); if (field) field.value = p[key] !== undefined ? p[key] : (key === 'name' ? me.name : ''); });
+          $('#photo-data').value = p.photo || '';
+          $('#profile-photo').value = '';
+          $('#photo-preview').hidden = !p.photo;
+          if (p.photo) $('#photo-preview').src = p.photo;
+          else $('#photo-preview').removeAttribute('src');
+          $('#profile-public').checked = p.is_public !== false;
+          $('#profile-title').textContent = p.id ? 'Editează profilul' : 'Profilul meu de influencer';
+          showVerificationNote(p);
+          setNotice($('#profile-notice'), ''); modal('profile-modal');
+          await refreshChannels(true);
+        } catch { requireLogin(); }
+      }
+
+      function ensureBusinessProofSocial(url) { const field=$('#business-socials'); const lines=(field.value||'').split(/\r?\n/); if(!lines.some((line)=>line.includes(':')&&line.slice(line.indexOf(':')+1).trim()===url)) lines.push(`Cont oficial: ${url}`); field.value=lines.filter(Boolean).join('\n'); }
+
+      async function openBusinessEditor() {
+        if (me?.account_type !== 'business') return;
+        try {
+          const data = await api('/api/me'); me = data.user; const b = data.business_profile || {}; currentBusinessClaim = data.business_claim || null;
+          if (me.account_type !== 'business') return location.reload();
+          const keys = {brand_name:'brand',legal_name:'legal',cui:'cui',domain:'domain',company_size:'size',headquarters:'hq',website:'website',socials:'socials',description:'description',mission_values:'values',products_services:'products'};
+          Object.entries(keys).forEach(([key,id]) => { const field = $(`#business-${id}`); if (field) field.value = b[key] || ''; });
+          $('#business-cui-input').value = b.cui || ''; $('#business-cui').value = b.cui || ''; verifiedBusinessCui = '';
+          $('#business-profile-fields').disabled = true; $('#business-save-button').disabled = true;
+          $('#business-lookup-result').hidden = true; $('#business-lookup-result').textContent = '';
+          $('#business-proof-step').hidden = true; $('#business-proof-code').hidden = true;
+          $('#business-proof-type').value = currentBusinessClaim?.proof_source_type || 'website'; $('#business-proof-url').value = currentBusinessClaim?.proof_source_url || '';
+          $('#business-logo-data').value = b.logo || ''; $('#business-logo-preview').src = b.logo || '/icons/archer-192.png'; $('#business-public').checked = b.is_public !== false;
+          const note = $('#business-verification'); note.hidden = false; note.textContent = b.verification_status === 'approved' ? 'Companie verificată. Profilul este public dacă ai activat publicarea.' : 'Profilul rămâne ascuns până când administratorul confirmă codul unic pe website-ul sau contul social declarat.';
+          setNotice($('#business-notice'),''); modal('business-modal');
+        } catch { requireLogin(); }
+      }
+
+      async function showBusinessDetail(id) {
+        try {
+          const {business:b} = await api(`/api/businesses/${id}`);
+          const website = safeUrl(b.website); const socials = (b.socials || '').split(/\r?\n/).map((line) => { const i=line.indexOf(':'); if(i<1)return ''; const url=safeUrl(line.slice(i+1).trim()); return url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(line.slice(0,i))} ↗</a>` : ''; }).join('');
+          $('#detail-content').innerHTML = `<div class="profile-top"><img class="avatar" style="position:static;border-radius:16px;flex:0 0 100px;width:100px;height:100px" src="${escapeHtml(b.logo)}" alt="Logo ${escapeHtml(b.brand_name)}"><div><div class="creator-domain">${escapeHtml(b.domain)} · Companie verificată</div><h2 id="detail-name">${escapeHtml(b.brand_name)}</h2><p>${escapeHtml(b.headquarters)} · ${escapeHtml(b.company_size)}</p></div></div><section class="profile-section"><h3>Date juridice</h3><p>${escapeHtml(b.legal_name)}<br>CUI: ${escapeHtml(b.cui)} · Verificare aprobată</p></section><section class="profile-section"><h3>Despre companie</h3><p>${escapeHtml(b.description)}</p></section><section class="profile-section"><h3>Misiune și valori</h3><p>${escapeHtml(b.mission_values)}</p></section><section class="profile-section"><h3>Produse și servicii</h3><p>${escapeHtml(b.products_services)}</p></section><section class="profile-section"><h3>Website și rețele sociale</h3><div class="profile-links">${website ? `<a href="${escapeHtml(website)}" target="_blank" rel="noopener noreferrer">Website oficial ↗</a>` : ''}${socials}</div></section>`;
+          wallLink(b.id);
+          modal('detail-modal');
+        } catch (error) { setNotice(notice,error.message,true); }
+      }
+
+      function showVerificationNote(profile) {
+        const note = $('#verification-note');
+        if (!profile || !profile.verification_status) { note.hidden = true; note.textContent = ''; return; }
+        note.hidden = false;
+        if (profile.verification_status === 'approved') {
+          note.textContent = `Identitate verificată: ${profile.social_platform} @${profile.social_username}.`;
+        } else {
+          note.textContent = `Profilul este salvat, dar rămâne ascuns până la aprobare. Adaugă codul ${profile.verification_code} în bio-ul public al contului ${profile.social_platform} @${profile.social_username}, apoi solicită verificarea administratorului.`;
+        }
+      }
+
+      async function showDetail(id) {
+        try {
+          const {profile:p} = await api(`/api/profiles/${id}`);
+          const platforms = parsedPlatforms(p.platforms).map((item) => `<div class="metric"><strong>${escapeHtml(item.followers)}</strong><span>${escapeHtml(item.name)}</span></div>`).join('');
+          const photo = p.photo ? `<img class="avatar" src="${escapeHtml(p.photo)}" alt="Fotografia lui ${escapeHtml(p.name)}">` : `<div class="avatar avatar-placeholder" aria-hidden="true">${escapeHtml(p.name.slice(0,1).toUpperCase())}</div>`;
+          const interestTags = (p.interests || '').split(',').map((x) => x.trim()).filter(Boolean).map((x) => `<span>${escapeHtml(x)}</span>`).join('');
+          const collabs = (p.collaborations || '').trim();
+          const portfolio = (p.portfolio || '').split(/\r?\n/).map((x) => x.trim()).filter(Boolean).map((url,i) => { const safe = safeUrl(url); return safe ? `<a href="${escapeHtml(safe)}" target="_blank" rel="noopener noreferrer">Exemplu de conținut ${i+1} ↗</a>` : ''; }).filter(Boolean).join('');
+          $('#detail-content').innerHTML = `<div class="profile-top">${photo}<div><div class="creator-domain">${escapeHtml(p.domain)} · Identitate verificată</div><h2 id="detail-name">${escapeHtml(p.name)}</h2><p><a href="${escapeHtml(socialUrl(p.social_platform,p.social_username))}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.social_platform)} @${escapeHtml(p.social_username)} ↗</a></p></div></div>${p.platforms ? `<section class="profile-section"><h3>Platforme și urmăritori</h3><div class="profile-metrics">${platforms}</div></section>` : ''}<section class="profile-section"><h3>Audiență</h3><p>Vârstă: ${escapeHtml(p.audience_age || 'Nespecificată')}<br>Țară: ${escapeHtml(p.audience_country || 'Nespecificată')}</p><div class="interest-tags" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${interestTags}</div></section><section class="profile-section"><h3>Tarife orientative</h3><p>${escapeHtml(p.rates || 'La cerere')}</p></section><section class="profile-section"><h3>Colaborări anterioare</h3><p>${escapeHtml(collabs || 'Nu au fost adăugate încă.')}</p></section><section class="profile-section"><h3>Portofoliu de conținut</h3><div class="profile-links">${portfolio || '<span style="font-size:12px;color:#768996">Nu au fost adăugate exemple publice.</span>'}</div></section>`;
+          wallLink(p.id);
+          modal('detail-modal');
+        } catch (error) { setNotice(notice,error.message,true); }
+      }
+
+      $('#cards').addEventListener('click', (event) => { const button = event.target.closest('[data-action]'); if (!button) return; if (button.dataset.action === 'create') { if (me && me.account_type === 'business') openBusinessEditor(); else openProfileEditor(); } if (button.dataset.action === 'detail') showDetail(button.dataset.id); if (button.dataset.action === 'business-detail') showBusinessDetail(button.dataset.id); });
+      document.querySelectorAll('[data-directory]').forEach((tab)=>tab.addEventListener('click',()=>{directoryMode=tab.dataset.directory;document.querySelectorAll('[data-directory]').forEach((item)=>item.classList.toggle('active',item===tab));document.querySelectorAll('.sidebar [data-page]').forEach((item)=>item.classList.toggle('active',item.dataset.page===directoryMode));$('#domain-filter').value='';$('#search').value='';$('#search').placeholder=directoryMode==='businesses'?'Cauta brand, domeniu sau produse...':'Cauta nume, interese sau platforma...';$('#search').setAttribute('aria-label',directoryMode==='businesses'?'Cauta branduri':'Cauta influenceri');loadProfiles();}));$('#hero-create').addEventListener('click',openProfileEditor);
+      $('#account-action').onclick = event => {
+        if(me?.account_type==='admin'){event.preventDefault();openProfileEditor();}
+      };
+      document.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click',() => modal(button.dataset.close,false)));
+      document.querySelectorAll('.modal').forEach((el) => el.addEventListener('click',(event) => { if (event.target === el) modal(el.id,false); }));
+      document.addEventListener('keydown',(event) => { if (event.key === 'Escape') document.querySelectorAll('.modal.open').forEach((el) => modal(el.id,false)); });
+      $('#search-button').addEventListener('click',loadProfiles); $('#domain-filter').addEventListener('change',loadProfiles);
+      $('#search').addEventListener('keydown',(event) => { if (event.key === 'Enter') loadProfiles(); });
+
+      $('#profile-photo').addEventListener('change',(event) => {
+        const file = event.target.files[0]; if (!file) return;
+        if (file.size > 2 * 1024 * 1024) { setNotice($('#profile-notice'),'Fotografia depășește limita de 2 MB.',true); event.target.value = ''; return; }
+        const reader = new FileReader(); reader.onload = () => { $('#photo-data').value = reader.result; $('#photo-preview').src = reader.result; $('#photo-preview').hidden = false; }; reader.readAsDataURL(file);
+      });
+
+      $('#profile-form').addEventListener('submit',async (event) => {
+        event.preventDefault(); const form = new FormData(event.currentTarget); const profile = Object.fromEntries(['name','domain','social_platform','social_username','audience_age','audience_country','interests','rates','collaborations','portfolio'].map((key) => [key,form.get(key)])); profile.photo = $('#photo-data').value; profile.is_public = $('#profile-public').checked;
+        try { const result = await api('/api/profile',{method:'PUT',body:JSON.stringify(profile)}); showVerificationNote(result); setNotice($('#profile-notice'),result.verification_status === 'approved' ? 'Profilul verificat a fost actualizat.' : 'Profilul a fost salvat și trimis spre verificare.'); await loadProfiles(); setNotice(notice,result.verification_status === 'approved' ? 'Profilul influencerului este verificat.' : 'Profilul a fost salvat și așteaptă verificarea.'); setTimeout(() => modal('profile-modal',false),900); }
+        catch (error) { setNotice($('#profile-notice'),error.message,true); }
+      });
+
+      $('#business-logo-file').addEventListener('change',(event) => { const file=event.target.files[0]; if(!file)return; if(file.size>2*1024*1024){setNotice($('#business-notice'),'Logo-ul depășește limita de 2 MB.',true);event.target.value='';return;} const reader=new FileReader();reader.onload=()=>{$('#business-logo-data').value=reader.result;$('#business-logo-preview').src=reader.result;};reader.readAsDataURL(file); });
+      $('#business-cui-input').addEventListener('input',()=>{verifiedBusinessCui='';$('#business-profile-fields').disabled=true;$('#business-save-button').disabled=true;$('#business-lookup-result').hidden=true;$('#business-proof-step').hidden=true;$('#business-proof-code').hidden=true;});
+      const invalidateBusinessProof=()=>{if(!currentBusinessClaim)return;currentBusinessClaim=null;$('#business-proof-code').hidden=true;$('#business-profile-fields').disabled=true;$('#business-save-button').disabled=true;};
+      $('#business-proof-type').addEventListener('change',invalidateBusinessProof); $('#business-proof-url').addEventListener('input',invalidateBusinessProof);
+      $('#business-lookup-button').addEventListener('click',async()=>{const result=$('#business-lookup-result');result.hidden=false;result.textContent='Se caută CUI-ul în registrul ANAF…';try{const data=await api('/api/business-lookup',{method:'POST',body:JSON.stringify({cui:$('#business-cui-input').value})});verifiedBusinessCui=data.cui;$('#business-cui').value=data.cui;$('#business-cui-input').value=data.cui;$('#business-legal').value=data.legal_name;if(!$('#business-hq').value)$('#business-hq').value=data.address||'';if(!$('#business-domain').value&&data.caen)$('#business-domain').value=`CAEN ${data.caen}`;result.textContent=`Pasul 1 reușit: ${data.legal_name} apare în registrul ANAF${data.status?` · ${data.status}`:''}.`;$('#business-proof-step').hidden=false;const claimMatches=currentBusinessClaim&&currentBusinessClaim.cui_normalized===data.cui;if(claimMatches){$('#business-proof-type').value=currentBusinessClaim.proof_source_type;$('#business-proof-url').value=currentBusinessClaim.proof_source_url;$('#business-proof-code').hidden=false;$('#business-proof-code').textContent=`Codul tău de verificare: ${currentBusinessClaim.verification_code}. Afișează-l pe sursa oficială de mai sus.`;if(currentBusinessClaim.proof_source_type==='website')$('#business-website').value=currentBusinessClaim.proof_source_url;if(currentBusinessClaim.proof_source_type==='social')ensureBusinessProofSocial(currentBusinessClaim.proof_source_url);$('#business-profile-fields').disabled=false;$('#business-save-button').disabled=false;}else{$('#business-profile-fields').disabled=true;$('#business-save-button').disabled=true;$('#business-proof-code').hidden=true;}setNotice($('#business-notice'),'');}catch(error){verifiedBusinessCui='';$('#business-profile-fields').disabled=true;$('#business-save-button').disabled=true;result.textContent=error.message;}});
+      $('#business-proof-button').addEventListener('click',async()=>{const code=$('#business-proof-code');code.hidden=false;code.textContent='Se generează codul…';try{const claim=await api('/api/business-proof',{method:'POST',body:JSON.stringify({proof_source_type:$('#business-proof-type').value,proof_source_url:$('#business-proof-url').value})});currentBusinessClaim={...claim,cui_normalized:verifiedBusinessCui};code.innerHTML=`Codul tău unic: <strong>${escapeHtml(claim.verification_code)}</strong><br>${claim.proof_source_type==='website'?'Adaugă-l într-o pagină vizibilă a website-ului oficial.':'Adaugă-l în bio-ul public al contului social oficial.'} Apoi salvează profilul. Administratorul va verifica manual că sursa aparține companiei și afișează codul.`;if(claim.proof_source_type==='website')$('#business-website').value=claim.proof_source_url;else ensureBusinessProofSocial(claim.proof_source_url);$('#business-profile-fields').disabled=false;$('#business-save-button').disabled=false;}catch(error){code.textContent=error.message;}});
+      $('#business-form').addEventListener('submit',async(event)=>{event.preventDefault();if(!verifiedBusinessCui||!currentBusinessClaim||currentBusinessClaim.cui_normalized!==verifiedBusinessCui){setNotice($('#business-notice'),'Finalizează verificarea CUI și pasul codului unic înainte de salvare.',true);return;}const form=new FormData(event.currentTarget);const profile=Object.fromEntries(['brand_name','legal_name','cui','domain','company_size','headquarters','website','socials','description','mission_values','products_services'].map((key)=>[key,form.get(key)]));profile.logo=$('#business-logo-data').value;profile.is_public=$('#business-public').checked;try{const result=await api('/api/business-profile',{method:'PUT',body:JSON.stringify(profile)});$('#business-verification').hidden=false;$('#business-verification').textContent=result.verification_status==='approved'?'Profil verificat.':'Pasul 1 (CUI ANAF) este reușit. Profilul va fi public după ce administratorul confirmă codul și canalul oficial.';setNotice($('#business-notice'),result.verification_status==='approved'?'Profilul companiei a fost actualizat.':'Profil salvat. Publicarea este în așteptarea verificării celui de-al doilea pas.');await loadProfiles();setNotice(notice,result.verification_status==='approved'?'Profilul business este verificat.':'Profilul business așteaptă aprobarea verificării.');setTimeout(()=>modal('business-modal',false),900);}catch(error){setNotice($('#business-notice'),error.message,true);}});
+
+      $('#logout-button').addEventListener('click',async () => { try { await api('/api/logout',{method:'POST',body:'{}'}); } catch {} me = null; await checkSession(); modal('profile-modal',false); });
+      $('#business-logout').addEventListener('click',async()=>{try{await api('/api/logout',{method:'POST',body:'{}'});}catch{}me=null;await checkSession();modal('business-modal',false);});
+      function wallLink(id){
+        if (!me) return;
+        const link=document.createElement('a');
+        link.className='button profile-actions';
+        link.href='wall.html?account='+id;
+        link.textContent='Vezi profilul și postările ↗';
+        $('#detail-content').append(link);
+      }
+      window.addEventListener('pageshow',event=>{if(event.persisted)location.reload();});
+      checkSession();
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) window.addEventListener('load',() => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
+    })();
+  </script>
+</body>
+</html>

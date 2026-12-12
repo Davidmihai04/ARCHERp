@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytics · ARCHER</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:14px/1.5 system-ui}a{color:inherit;text-decoration:none}nav{background:var(--primary);color:var(--muted);position:fixed;inset:0 auto 0 0;width:224px;padding:26px 15px;display:flex;flex-direction:column;gap:8px}nav a{padding:10px;border-radius:8px}nav a:first-child{color:var(--secondary);font-weight:750;font-size:17px;margin-bottom:26px}nav a:hover,nav a.active{background:var(--primary)}main{margin-left:224px;padding:38px 4%;max-width:1450px}h1,h2{font:normal 26px var(--serif);margin:0 0 12px}h1{font-size:clamp(34px,5vw,55px);letter-spacing:-.04em}p,small{color:var(--muted)}small{display:block;font-size:12px}.grid,#stats{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin:18px 0}#stats{grid-template-columns:repeat(4,1fr)}section,.stat{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:22px;min-width:0}.stat strong{display:block;font:32px var(--serif);margin-top:8px}.stat:first-child{background:var(--primary);color:var(--secondary)}.stat:first-child small{color:white}.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}select{font:inherit;color:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card)}#daily{display:flex;gap:4px;align-items:end;height:160px;margin:18px 0 6px;background:repeating-linear-gradient(to top,var(--line) 0 1px,transparent 1px 25%)}#daily div{background:var(--accent);flex:1;min-width:0;border-radius:5px 5px 0 0;min-height:3px;position:relative}#daily span{position:absolute;bottom:100%;font-size:11px;left:50%;transform:translateX(-50%)}.track{background:var(--selected);border-radius:6px;margin:5px 0 14px;height:10px}.track div{background:var(--accent);border-radius:6px;height:100%}.creator{display:grid;grid-template-columns:42px minmax(0,1fr) 1fr auto;align-items:center;gap:14px;border-top:1px solid var(--line);padding:18px 0;overflow-wrap:anywhere}.creator:hover{background:var(--paper)}.creator strong{color:var(--success);font-size:18px}.creator .track{margin:4px 0;height:7px}.rank{font:24px var(--serif);color:var(--muted)}#rising{border-top:4px solid var(--accent)}.note{background:var(--selected);padding:18px;border-radius:10px}#status:empty{display:none}
+@media(max-width:850px){nav{position:static;width:auto;flex-direction:row;flex-wrap:wrap;padding:10px;gap:2px;font-size:12px}nav a:first-child{width:100%;margin:0}nav a{padding:8px}main{margin:0;padding:24px 12px}.grid{grid-template-columns:1fr}#stats{grid-template-columns:1fr 1fr;gap:8px}section,.stat{padding:15px}.creator{grid-template-columns:26px 1fr auto;gap:8px}.comparison{grid-row:2;grid-column:2/-1}}
+</style><meta name="theme-color" content="#FAF8F5">
+<link rel="icon" href="icons/archer-192.png">
+<link rel="stylesheet" href="archer.css">
+<script src="archer.js"></script>
+</head>
+<body>
+<nav><a href="index.html"><img class="wordmark" src="icons/archer.png" alt="ARCHER"></a><a href="app.html">← Home</a><a href="wall.html">▤ Social</a><a class="active" href="trends.html">↗ Analytics</a><a href="#rising">↑ Rising</a><a href="analytics.html">▥ Analytics campanii</a><a href="analytics.html#registru">✓ Plăți și activități</a></nav><button type="button" class="theme-toggle" aria-label="Schimbă tema"></button>
+<main>
+<h1>Analytics</h1>
+<p role="status" id="status">Se încarcă datele…</p>
+<div id="dashboard" hidden>
+<small>Contul meu · Totaluri pe Social</small>
+<div id="stats"></div>
+<div class="grid">
+<section><div class="row"><h2>Urmăritori noi</h2><select id="days" aria-label="Perioada urmăririlor"><option value="7">7 zile</option><option value="14">14 zile</option><option value="28">28 de zile</option></select></div>
+<p id="summary"></p><div id="daily"></div><div class="row"><small id="first"></small><small>Acum</small></div>
+<small>Primele urmăriri încă active, grupate în intervale de 24 de ore.</small></section>
+<section><h2>Vizualizări pe platformă</h2><small>Toate postările salvate în Analytics campanii</small><p id="views"></p><div id="networks"></div></section>
+</div>
+<section id="rising">
+<h2>↗ Rising</h2>
+<p>Influenceri verificați cu profil public, cont de cel mult 90 de zile și între 1 și 9.999 de urmăritori declarați în total pe platformele sociale.</p>
+<small>Minimum două urmăriri noi pe Social de la conturi verificate în ultimele 7 zile, mai multe decât în cele 7 zile anterioare. Ordinea reflectă diferența dintre perioade. Sunt incluse doar urmăririle încă active.</small>
+<div id="leaders"></div>
+</section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('ro-RO');
+function add(parent,tag,text='',cls=''){
+  const item=document.createElement(tag);
+  item.textContent=text;item.className=cls;parent.append(item);return item;
+}
+function bar(parent,n,max,color){
+  const fill=add(add(parent,'div','','track'),'div');
+  fill.style.width=100*n/Math.max(1,max)+'%';
+  fill.style.background=color;
+}
+function chart(data){
+  const points=data.slice(-Number($('days').value));
+  $('daily').replaceChildren();
+  $('first').textContent='Acum '+points.length+' zile';
+  $('summary').textContent=fmt(points.reduce((sum,n)=>sum+n,0))+' urmăriri noi în interval';
+  const max=Math.max(1,...points);
+  points.forEach((v,i)=>{
+    const col=add($('daily'),'div');
+    col.style.height=v*85/max+'%';
+    col.title='Intervalul '+(i+1)+' · '+fmt(v);
+    col.setAttribute('aria-label',col.title);
+    if(v && points.length<=14)add(col,'span',fmt(v));
+  });
+}
+async function get(path){
+  const res=await fetch('/api/'+path,{cache:'no-store'});
+  if(res.status===401)location.replace('index.html?dashboard=trends#login');
+  if(!res.ok)throw Error('Nu am putut încărca rezultatele.');
+  return res.json();
+}
+async function load(){
+  const [data,analytics]=await Promise.all([get('trends'),get('analytics')]);
+  for(const [key,label] of Object.entries({followers:'Urmăritori',posts:'Postări',reels:'Reels',likes:'Aprecieri la postări'})){
+    const card=add($('stats'),'div','','stat');
+    add(card,'small',label);add(card,'strong',fmt(data.totals[key]));
+  }
+  $('days').onchange=()=>chart(data.daily);
+  chart(data.daily);
+  const total=analytics.records.reduce((s,r)=>s+r.views,0);
+  $('views').textContent=analytics.records.length?fmt(total)+' vizualizări cumulate':'Nu ai încă postări cu rezultate salvate.';
+  for(const [name,color] of [['YouTube','#7A1F3D'],['Instagram','#E83E8C'],['TikTok','#FF8A65']]){
+    const count=analytics.records.filter(r=>r.platform===name).reduce((s,r)=>s+r.views,0);
+    const line=add($('networks'),'div','','row');
+    add(line,'span',name);add(line,'b',fmt(count));
+    bar($('networks'),count,total,color);
+  }
+  const max=Math.max(1,...data.rising.map(r=>r.recent));
+  if(!data.rising.length)add($('leaders'),'p','Niciun profil nu îndeplinește încă toate criteriile. Clasamentul se actualizează la fiecare deschidere.','note');
+  data.rising.forEach((r,i)=>{
+    const row=add($('leaders'),'a','','creator');
+    row.href='wall.html?account='+r.user_id;
+    add(row,'span',String(i+1).padStart(2,'0'),'rank');
+    const who=add(row,'div');
+    add(who,'b',r.name+' ↗');add(who,'small',r.domain+' · '+fmt(r.audience)+' urmăritori declarați');
+    const graph=add(row,'div','','comparison');
+    add(graph,'small','Anterior '+r.previous+' · Acum '+r.recent);
+    bar(graph,r.previous,max,'var(--champagne)');bar(graph,r.recent,max,'var(--success)');
+    add(row,'strong','+'+fmt(r.recent-r.previous));
+  });
+  $('dashboard').hidden=false;$('status').textContent='';
+  if(location.hash==='#rising')$('rising').scrollIntoView();
+}
+window.addEventListener('pageshow',event=>{if(event.persisted)location.reload();});
+load().catch(error=>$('status').textContent=error.message);
+</script>
+</body></html>
